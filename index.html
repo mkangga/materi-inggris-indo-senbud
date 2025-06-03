@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Materi Kelas 10 Semester 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8fafc; 
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #1e293b;
+            color: #ffffff;
+            border-color: #1e293b;
+        }
+        .sub-tab-btn.active {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        .content-card {
+            transition: opacity 0.5s ease-in-out;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-slate-900">Ringkasan Materi Kelas 10</h1>
+            <p class="text-lg text-slate-600 mt-2">Kurikulum Merdeka - Semester 2</p>
+        </header>
+
+        <nav id="main-nav" class="flex justify-center border-b-2 border-slate-200 mb-8 space-x-2 md:space-x-4">
+            <button data-tab="inggris" class="tab-btn py-3 px-6 text-lg font-semibold border-b-4 border-transparent hover:border-slate-400 active">Bahasa Inggris</button>
+            <button data-tab="indonesia" class="tab-btn py-3 px-6 text-lg font-semibold border-b-4 border-transparent hover:border-slate-400">Bahasa Indonesia</button>
+            <button data-tab="senibudaya" class="tab-btn py-3 px-6 text-lg font-semibold border-b-4 border-transparent hover:border-slate-400">Seni Budaya</button>
+        </nav>
+
+        <main id="content-area">
+            
+            <div id="inggris-content" class="tab-content">
+                <div class="text-center p-6 bg-white rounded-xl shadow-md mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Welcome to English Class!</h2>
+                    <p class="text-slate-600">Di bagian ini, kita akan menjelajahi berbagai jenis teks dan aturan tata bahasa yang akan meningkatkan kemampuan komunikasi Anda dalam bahasa Inggris. Setiap topik dirancang untuk memberikan fondasi yang kuat, mulai dari percakapan sehari-hari hingga penulisan argumen yang logis. Pilih topik di bawah untuk mulai belajar.</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <aside class="w-full md:w-1/4">
+                        <div id="inggris-sub-nav" class="flex flex-row md:flex-col flex-wrap justify-center md:justify-start gap-2">
+                            <button data-subtab="inggris-1" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200 active">Simple Present Tense</button>
+                            <button data-subtab="inggris-2" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Expository Texts</button>
+                            <button data-subtab="inggris-3" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Adjectives & Adverbs</button>
+                            <button data-subtab="inggris-4" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Imperative Sentences</button>
+                            <button data-subtab="inggris-5" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Procedure Texts</button>
+                            <button data-subtab="inggris-6" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Narrative Texts</button>
+                        </div>
+                    </aside>
+                    <section id="inggris-sub-content" class="w-full md:w-3/4 bg-white p-6 rounded-xl shadow-md">
+                        </section>
+                </div>
+            </div>
+
+            <div id="indonesia-content" class="tab-content hidden">
+                 <div class="text-center p-6 bg-white rounded-xl shadow-md mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Selamat Datang di Pelajaran Bahasa Indonesia!</h2>
+                    <p class="text-slate-600">Mari perdalam pemahaman kita tentang keindahan dan kekuatan Bahasa Indonesia. Di sini, kita akan belajar cara bernegosiasi dengan efektif, memetik hikmah dari kisah hidup tokoh inspiratif, dan mengekspresikan perasaan melalui puisi. Klik salah satu topik untuk memulai petualangan berbahasa Anda.</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <aside class="w-full md:w-1/4">
+                        <div id="indonesia-sub-nav" class="flex flex-row md:flex-col flex-wrap justify-center md:justify-start gap-2">
+                            <button data-subtab="indonesia-1" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200 active">Teks Negosiasi</button>
+                            <button data-subtab="indonesia-2" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Teks Biografi</button>
+                            <button data-subtab="indonesia-3" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Puisi</button>
+                        </div>
+                    </aside>
+                    <section id="indonesia-sub-content" class="w-full md:w-3/4 bg-white p-6 rounded-xl shadow-md">
+                        </section>
+                </div>
+            </div>
+
+            <div id="senibudaya-content" class="tab-content hidden">
+                 <div class="text-center p-6 bg-white rounded-xl shadow-md mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Jelajahi Dunia Seni Budaya!</h2>
+                    <p class="text-slate-600">Seni adalah ekspresi jiwa dan cerminan budaya. Pada bagian ini, kita akan mengapresiasi, menganalisis, dan belajar menciptakan karya dalam berbagai cabang seni, mulai dari seni rupa, musik, tari, hingga teater. Siapkan diri Anda untuk perjalanan kreatif yang memperkaya wawasan. Pilih unit seni di bawah ini.</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <aside class="w-full md:w-1/4">
+                        <div id="senibudaya-sub-nav" class="flex flex-row md:flex-col flex-wrap justify-center md:justify-start gap-2">
+                            <button data-subtab="senibudaya-1" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200 active">Unit 1: Seni Rupa</button>
+                            <button data-subtab="senibudaya-2" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Unit 2: Seni Musik</button>
+                            <button data-subtab="senibudaya-3" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Unit 3: Seni Tari</button>
+                            <button data-subtab="senibudaya-4" class="sub-tab-btn w-full text-left p-3 rounded-lg hover:bg-slate-200">Unit 4: Seni Teater</button>
+                        </div>
+                    </aside>
+                    <section id="senibudaya-sub-content" class="w-full md:w-3/4 bg-white p-6 rounded-xl shadow-md">
+                        </section>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+<script>
+const contentData = {
+    'inggris-1': {
+        title: 'Simple Present Tense',
+        content: `
+            <p class="mb-4">Digunakan untuk menyatakan fakta umum, kebiasaan, dan jadwal. Ini adalah bentuk waktu paling dasar dan penting dalam bahasa Inggris.</p>
+            <h4 class="font-semibold text-lg mb-2">Fungsi Utama:</h4>
+            <ul class="list-disc list-inside mb-4 space-y-1">
+                <li><b>Fakta Umum:</b> <i>The sun rises in the east.</i></li>
+                <li><b>Kebiasaan/Rutinitas:</b> <i>I drink coffee every morning.</i></li>
+                <li><b>Jadwal Tetap:</b> <i>The train leaves at 7 AM.</i></li>
+            </ul>
+            <h4 class="font-semibold text-lg mb-2">Struktur Kalimat</h4>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr><th>Jenis Kalimat</th><th>Subjek</th><th>Rumus</th><th>Contoh</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="2">Positif (+)</td><td>I, You, We, They</td><td>Subject + Verb 1</td><td><i>They play football.</i></td></tr>
+                        <tr><td>He, She, It</td><td>Subject + Verb 1 + -s/-es</td><td><i>She works in a hospital.</i></td></tr>
+                        <tr><td rowspan="2">Negatif (-)</td><td>I, You, We, They</td><td>Subject + do not + Verb 1</td><td><i>I do not like coffee.</i></td></tr>
+                        <tr><td>He, She, It</td><td>Subject + does not + Verb 1</td><td><i>He does not understand.</i></td></tr>
+                        <tr><td rowspan="2">Tanya (?)</td><td>I, You, We, They</td><td>Do + Subject + Verb 1?</td><td><i>Do you enjoy reading?</i></td></tr>
+                        <tr><td>He, She, It</td><td>Does + Subject + Verb 1?</td><td><i>Does she speak Spanish?</i></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        `
+    },
+    'inggris-2': {
+        title: 'Expository Texts (Teks Eksposisi)',
+        content: `
+            <p class="mb-4">Teks eksposisi bertujuan untuk menjelaskan, memberikan informasi, atau mengklarifikasi suatu topik secara faktual dan logis. Salah satu jenisnya adalah <i>Analytical Exposition</i> yang bertujuan meyakinkan pembaca.</p>
+            <h4 class="font-semibold text-lg mb-2">Struktur Teks Eksposisi Analitis</h4>
+            <ul class="space-y-4">
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">1. Thesis (Tesis):</strong>
+                    <p class="text-slate-600">Memperkenalkan topik dan menyatakan posisi penulis. Contoh: <i>I believe that breakfast is crucial.</i></p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">2. Arguments (Argumen):</strong>
+                    <p class="text-slate-600">Menyajikan argumen-argumen yang didukung fakta untuk mendukung tesis. Contoh: <i>Firstly, breakfast provides energy... Secondly, it helps maintain a healthy weight...</i></p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">3. Reiteration (Penegasan Ulang):</strong>
+                    <p class="text-slate-600">Menyimpulkan dan menegaskan kembali posisi penulis. Contoh: <i>In conclusion, eating breakfast is a vital habit.</i></p>
+                </li>
+            </ul>
+        `
+    },
+     'inggris-3': {
+        title: 'Adjectives and Adverbs',
+        content: `
+            <p class="mb-4">Adjectives (kata sifat) dan Adverbs (kata keterangan) berfungsi untuk membuat kalimat lebih deskriptif dan detail.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 border border-slate-200 rounded-lg">
+                    <h4 class="font-semibold text-lg mb-2">Adjectives (Kata Sifat)</h4>
+                    <p>Menerangkan <b>kata benda (noun)</b> atau <b>kata ganti (pronoun)</b>.</p>
+                    <p class="mt-2">Contoh: <i>a <b>beautiful</b> painting, a <b>friendly</b> dog.</i></p>
+                </div>
+                <div class="p-4 border border-slate-200 rounded-lg">
+                    <h4 class="font-semibold text-lg mb-2">Adverbs (Kata Keterangan)</h4>
+                    <p>Menerangkan <b>kata kerja (verb)</b>, <b>kata sifat (adjective)</b>, atau <b>adverb lain</b>.</p>
+                    <p class="mt-2">Contoh: <i>He drives <b>carefully</b>. It is <b>very</b> hot.</i></p>
+                </div>
+            </div>
+        `
+    },
+    'inggris-4': {
+        title: 'Imperative Sentences (Kalimat Perintah)',
+        content: `
+            <p class="mb-4">Digunakan untuk memberi perintah, instruksi, permintaan, atau nasihat. Subjek 'you' tidak disebutkan.</p>
+            <ul class="list-disc list-inside space-y-2">
+                <li><b>Perintah Positif:</b> Mulai dengan kata kerja dasar. <br><i>Contoh: <b>Close</b> the door.</i></li>
+                <li><b>Perintah Negatif (Larangan):</b> Mulai dengan 'Don't'. <br><i>Contoh: <b>Don't</b> touch that.</i></li>
+                <li><b>Ajakan:</b> Gunakan 'Let's'. <br><i>Contoh: <b>Let's</b> study together.</i></li>
+                <li><b>Permintaan Sopan:</b> Tambahkan 'Please'. <br><i>Contoh: <b>Please</b> help me.</i></li>
+            </ul>
+        `
+    },
+    'inggris-5': {
+        title: 'Procedure Texts (Teks Prosedur)',
+        content: `
+            <p class="mb-4">Teks yang memberikan panduan langkah-demi-langkah untuk melakukan atau membuat sesuatu, seperti resep atau manual.</p>
+            <h4 class="font-semibold text-lg mb-2">Struktur Umum</h4>
+            <ul class="space-y-4">
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">1. Goal (Tujuan):</strong>
+                    <p class="text-slate-600">Menyatakan apa yang akan dibuat. Biasanya judul. Contoh: <i>How to Make Instant Noodles.</i></p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">2. Materials/Tools (Bahan/Alat):</strong>
+                    <p class="text-slate-600">Daftar item yang dibutuhkan (jika ada).</p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">3. Steps (Langkah-langkah):</strong>
+                    <p class="text-slate-600">Urutan tindakan yang harus dilakukan. Menggunakan kata seperti <i>First, Then, Next, Finally.</i></p>
+                </li>
+            </ul>
+        `
+    },
+    'inggris-6': {
+        title: 'Narrative Texts (Teks Naratif)',
+        content: `
+            <p class="mb-4">Teks yang menceritakan serangkaian peristiwa untuk menghibur pembaca. Biasanya menggunakan Past Tense.</p>
+            <h4 class="font-semibold text-lg mb-2">Struktur Umum</h4>
+             <ul class="space-y-4">
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">1. Orientation (Orientasi):</strong>
+                    <p class="text-slate-600">Memperkenalkan tokoh, waktu, dan tempat. Contoh: <i>Once upon a time, in a faraway land...</i></p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">2. Complication (Komplikasi):</strong>
+                    <p class="text-slate-600">Masalah atau konflik utama mulai muncul dan berkembang.</p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">3. Resolution (Resolusi):</strong>
+                    <p class="text-slate-600">Masalah diselesaikan, cerita mencapai kesimpulan.</p>
+                </li>
+            </ul>
+        `
+    },
+    'indonesia-1': {
+        title: 'Teks Negosiasi',
+        content: `
+            <p class="mb-4">Bentuk interaksi sosial untuk mencapai kesepakatan melalui proses tawar-menawar antara dua pihak atau lebih.</p>
+            <h4 class="font-semibold text-lg mb-2">Struktur Teks Negosiasi (Dialog)</h4>
+            <div class="overflow-x-auto">
+                <table>
+                    <thead>
+                        <tr><th>Struktur</th><th>Deskripsi Fungsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>Orientasi</b></td><td>Pembukaan, salam, atau pengenalan awal.</td></tr>
+                        <tr><td><b>Permintaan</b></td><td>Pihak pertama menyampaikan keinginannya.</td></tr>
+                        <tr><td><b>Pemenuhan</b></td><td>Pihak kedua merespons permintaan.</td></tr>
+                        <tr><td><b>Penawaran</b></td><td>Inti proses tawar-menawar dan adu argumen.</td></tr>
+                        <tr><td><b>Persetujuan</b></td><td>Kedua pihak mencapai kesepakatan bersama.</td></tr>
+                        <tr><td><b>Penutup</b></td><td>Ucapan terima kasih atau salam penutup.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-4"><b>Kunci utama:</b> Menggunakan bahasa yang santun, persuasif, dan bertujuan mencari solusi yang saling menguntungkan (win-win solution).</p>
+        `
+    },
+    'indonesia-2': {
+        title: 'Teks Biografi',
+        content: `
+            <p class="mb-4">Riwayat hidup seseorang yang ditulis oleh orang lain, bertujuan untuk menceritakan kisah, prestasi, dan keteladanan seorang tokoh untuk menginspirasi pembaca.</p>
+            <h4 class="font-semibold text-lg mb-2">Struktur Teks Biografi</h4>
+            <ul class="space-y-4">
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">1. Orientasi (Pengenalan):</strong>
+                    <p class="text-slate-600">Memperkenalkan tokoh secara umum (nama, lahir, keluarga).</p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">2. Peristiwa Penting/Masalah:</strong>
+                    <p class="text-slate-600">Inti cerita berisi rangkaian peristiwa, perjuangan, dan prestasi tokoh secara kronologis.</p>
+                </li>
+                <li class="p-4 bg-slate-50 rounded-lg">
+                    <strong class="text-amber-600">3. Reorientasi (Penutup):</strong>
+                    <p class="text-slate-600">Berisi kesimpulan atau pandangan penulis tentang tokoh (opsional).</p>
+                </li>
+            </ul>
+        `
+    },
+    'indonesia-3': {
+        title: 'Puisi',
+        content: `
+            <p class="mb-4">Karya sastra yang menggunakan bahasa padat, indah, dan kaya makna untuk mengungkapkan pikiran dan perasaan penyair. Keindahan puisi dibangun oleh unsur fisik dan batin.</p>
+            <h4 class="font-semibold text-lg mb-2 text-center">Unsur Pembangun Puisi</h4>
+            <div class="chart-container">
+                <canvas id="puisiChart"></canvas>
+            </div>
+            <p class="text-center text-sm text-slate-500 mt-2">Arahkan kursor ke diagram untuk melihat detail.</p>
+        `
+    },
+    'senibudaya-1': {
+        title: 'Unit 1: Seni Rupa',
+        content: `
+            <p class="mb-4">Seni Rupa mencakup apresiasi (menghargai), pameran (mengkomunikasikan), dan kritik (menganalisis) karya seni. Fokus semester ini adalah seni rupa terapan, yaitu karya yang memiliki fungsi pakai selain nilai estetis.</p>
+            <h4 class="font-semibold text-lg mb-2">Tahapan dalam Mengkritik Karya Seni</h4>
+            <p class="mb-4">Kritik seni membantu kita memahami sebuah karya secara lebih mendalam melalui proses yang sistematis. Klik setiap langkah untuk melihat fokusnya.</p>
+            <div id="kritik-steps" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                 <div class="kritik-step p-4 rounded-lg border-2 border-slate-300 cursor-pointer hover:bg-slate-100 transition duration-300" data-step="1">
+                    <span class="text-3xl font-bold text-amber-500">1</span>
+                    <h5 class="font-semibold mt-2">Deskripsi</h5>
+                </div>
+                <div class="kritik-step p-4 rounded-lg border-2 border-slate-300 cursor-pointer hover:bg-slate-100 transition duration-300" data-step="2">
+                    <span class="text-3xl font-bold text-amber-500">2</span>
+                    <h5 class="font-semibold mt-2">Analisis Formal</h5>
+                </div>
+                <div class="kritik-step p-4 rounded-lg border-2 border-slate-300 cursor-pointer hover:bg-slate-100 transition duration-300" data-step="3">
+                    <span class="text-3xl font-bold text-amber-500">3</span>
+                    <h5 class="font-semibold mt-2">Interpretasi</h5>
+                </div>
+                <div class="kritik-step p-4 rounded-lg border-2 border-slate-300 cursor-pointer hover:bg-slate-100 transition duration-300" data-step="4">
+                    <span class="text-3xl font-bold text-amber-500">4</span>
+                    <h5 class="font-semibold mt-2">Evaluasi</h5>
+                </div>
+            </div>
+            <div id="kritik-detail" class="mt-4 p-4 bg-slate-50 rounded-lg text-slate-700">Pilih salah satu langkah di atas.</div>
+        `
+    },
+    'senibudaya-2': {
+        title: 'Unit 2: Seni Musik',
+        content: `
+            <p class="mb-4">Mempelajari musik nontradisional (modern) yang berkembang seiring kemajuan teknologi dan budaya global. Ini mencakup apresiasi, pemahaman pertunjukan, dan kritik musik.</p>
+            <h4 class="font-semibold text-lg mb-2">Aspek Apresiasi Musik Modern:</h4>
+            <ul class="list-disc list-inside space-y-2">
+                <li><b>Keunikan Karya:</b> Inovasi teknik, penggunaan alat musik baru.</li>
+                <li><b>Susunan Nada:</b> Pengembangan tangga nada (pentatonis, diatonis, dll).</li>
+                <li><b>Isi atau Tema:</b> Pesan yang disampaikan melalui lirik dan melodi.</li>
+                <li><b>Unsur Musik:</b> Analisis melodi, harmoni, ritme, tempo, dan dinamika.</li>
+            </ul>
+             <p class="mt-4">Kritik musik juga mengikuti 4 tahapan umum (Deskripsi, Analisis, Interpretasi, Evaluasi) dengan fokus pada elemen-elemen musikal.</p>
+        `
+    },
+    'senibudaya-3': {
+        title: 'Unit 3: Seni Tari',
+        content: `
+            <p class="mb-4">Fokus pada apresiasi dan kritik tari. Tari adalah ekspresi jiwa melalui gerak tubuh yang ritmis, indah, dan penuh makna, terutama tari tradisional Indonesia yang kaya.</p>
+            <h4 class="font-semibold text-lg mb-2">Aspek Penilaian Dasar dalam Kritik Tari:</h4>
+            <ul class="list-disc list-inside grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+                <li><b>Wiraga:</b> Kualitas dan teknik gerak penari.</li>
+                <li><b>Wirama:</b> Keselarasan gerak dengan irama musik.</li>
+                <li><b>Wirasa:</b> Ekspresi dan penjiwaan penari.</li>
+                <li><b>Kostum & Tata Rias:</b> Kesesuaian dengan tema tarian.</li>
+                <li><b>Panggung & Properti:</b> Pemanfaatan ruang dan alat bantu.</li>
+                <li><b>Nilai Estetis & Etis:</b> Keindahan dan pesan moral yang disampaikan.</li>
+            </ul>
+            <p class="mt-4">Proses kritik tari mengikuti 4 tahapan (Deskripsi, Analisis, Interpretasi, Evaluasi) dengan fokus pada aspek-aspek di atas.</p>
+        `
+    },
+    'senibudaya-4': {
+        title: 'Unit 4: Seni Teater',
+        content: `
+            <p class="mb-4">Teater adalah seni pertunjukan kompleks yang menggabungkan naskah sastra, akting, dan berbagai unsur artistik di atas panggung.</p>
+            <h4 class="font-semibold text-lg mb-2">Dua Pilar Utama Teater:</h4>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 border border-slate-200 rounded-lg">
+                    <h5 class="font-semibold mb-2">Unsur Naskah Lakon</h5>
+                    <p>Tema, alur, tokoh, latar, dialog, dan amanat (pesan).</p>
+                </div>
+                <div class="p-4 border border-slate-200 rounded-lg">
+                    <h5 class="font-semibold mb-2">Unsur Pementasan</h5>
+                    <p>Sutradara, pemain, tata panggung, tata rias & kostum, tata cahaya, dan tata suara.</p>
+                </div>
+            </div>
+            <p class="mt-4">Mengapresiasi teater berarti memahami bagaimana naskah diinterpretasikan dan diwujudkan secara kolaboratif melalui semua unsur pementasan.</p>
+        `
+    }
+};
+
+const kritikStepsData = {
+    1: "<b>Deskripsi:</b> Memaparkan apa saja yang terlihat secara objektif pada karya. Mencatat data faktual seperti judul, seniman, media, objek, warna, dan bentuk tanpa memberi penilaian.",
+    2: "<b>Analisis Formal:</b> Menganalisis bagaimana unsur-unsur visual (garis, warna) dan prinsip penataan (komposisi, keseimbangan) diorganisir oleh seniman dalam karya.",
+    3: "<b>Interpretasi:</b> Menafsirkan makna, pesan, atau perasaan yang ingin disampaikan seniman. Menghubungkan karya dengan konteks budaya, sosial, atau sejarahnya.",
+    4: "<b>Evaluasi:</b> Memberikan penilaian tentang kualitas dan keberhasilan karya berdasarkan argumen dari tiga tahap sebelumnya. Menyebutkan kelebihan dan kekurangan karya."
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const mainNav = document.getElementById('main-nav');
+    const contentArea = document.getElementById('content-area');
+    const allTabContents = document.querySelectorAll('.tab-content');
+
+    const subNavContainers = {
+        inggris: document.getElementById('inggris-sub-nav'),
+        indonesia: document.getElementById('indonesia-sub-nav'),
+        senibudaya: document.getElementById('senibudaya-sub-nav')
+    };
+
+    const subContentContainers = {
+        inggris: document.getElementById('inggris-sub-content'),
+        indonesia: document.getElementById('indonesia-sub-content'),
+        senibudaya: document.getElementById('senibudaya-sub-content')
+    };
+
+    let activeChart = null;
+
+    function renderSubContent(key) {
+        const parentKey = key.split('-')[0];
+        const container = subContentContainers[parentKey];
+        const data = contentData[key];
+        
+        if (container && data) {
+            container.innerHTML = `<h3 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-3">${data.title}</h3><div class="content-card">${data.content}</div>`;
+
+            if (key === 'indonesia-3') {
+                createPuisiChart();
+            }
+            if (key === 'senibudaya-1') {
+                attachKritikStepListeners();
+            }
+        }
+    }
+
+    function createPuisiChart() {
+        const ctx = document.getElementById('puisiChart')?.getContext('2d');
+        if (!ctx) return;
+
+        if (activeChart) {
+            activeChart.destroy();
+        }
+
+        activeChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Unsur Fisik (Struktur Lahiriah)', 'Unsur Batin (Struktur Batiniah)'],
+                datasets: [{
+                    label: 'Unsur Pembangun Puisi',
+                    data: [6, 4],
+                    backgroundColor: [
+                        'rgba(245, 158, 11, 0.7)', 
+                        'rgba(51, 65, 85, 0.7)'   
+                    ],
+                    borderColor: [
+                        '#f59e0b',
+                        '#334155'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.dataset.label === 'Unsur Fisik (Struktur Lahiriah)') {
+                                   return [' Diksi', ' Imaji', ' Kata Konkret', ' Majas', ' Rima & Irama', ' Tipografi'];
+                                } else {
+                                   return [' Tema', ' Rasa (Feeling)', ' Nada (Tone)', ' Amanat'];
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function attachKritikStepListeners() {
+        const stepsContainer = document.getElementById('kritik-steps');
+        const detailContainer = document.getElementById('kritik-detail');
+        if(stepsContainer && detailContainer) {
+            stepsContainer.addEventListener('click', (e) => {
+                const stepElement = e.target.closest('.kritik-step');
+                if (stepElement) {
+                    const stepNumber = stepElement.dataset.step;
+                    detailContainer.innerHTML = kritikStepsData[stepNumber];
+                    
+                    document.querySelectorAll('.kritik-step').forEach(el => el.classList.remove('bg-amber-100', 'border-amber-500'));
+                    stepElement.classList.add('bg-amber-100', 'border-amber-500');
+                }
+            });
+        }
+    }
+
+
+    mainNav.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') {
+            const tab = e.target.dataset.tab;
+
+            mainNav.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+
+            allTabContents.forEach(content => content.classList.add('hidden'));
+            document.getElementById(`${tab}-content`).classList.remove('hidden');
+
+            const subNavContainer = subNavContainers[tab];
+            if (subNavContainer) {
+                const firstSubTab = subNavContainer.querySelector('button');
+                if (firstSubTab) {
+                    firstSubTab.click();
+                }
+            }
+        }
+    });
+
+    Object.values(subNavContainers).forEach(container => {
+        if (container) {
+            container.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const subtab = e.target.dataset.subtab;
+                    container.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    renderSubContent(subtab);
+                }
+            });
+        }
+    });
+
+    document.querySelector('#main-nav button[data-tab="inggris"]').click();
+});
+</script>
+
+</body>
+</html>
